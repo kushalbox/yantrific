@@ -1,21 +1,10 @@
 {
   "name": "yantrific-site",
   "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "description": "Yantrific — AI consulting marketing site (Vite + React)",
+  "version": "2.0.0",
+  "description": "Yantrific: AI consulting marketing site (static HTML/CSS/JS)",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-router-dom": "^7.18.0"
-  },
-  "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.4",
-    "vite": "^5.4.11"
+    "build": "node scripts/build.mjs",
+    "pages": "python3 build-pages.py"
   }
 }

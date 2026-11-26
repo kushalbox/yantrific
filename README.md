@@ -1,52 +1,34 @@
-# Yantrific — Website (Vite + React)
+# Yantrific website
 
-Marketing site for Yantrific, built with **Vite + React**.
+Static HTML/CSS/JS site. No framework, no dependencies.
 
-## Prerequisites
+## Structure
 
-- Node.js 18+ and npm.
-
-## Run locally
-
-```bash
-npm install      # installs React + Vite (needs internet)
-npm run dev      # starts dev server at http://localhost:5173
+```
+site/                 # everything that gets deployed
+  index.html          # homepage
+  styles.css          # shared design system
+  site.js             # shared behaviour and animations
+  services/*.html     # generated, do not edit by hand
+  industries/*.html   # generated, do not edit by hand
+  404.html
+build-pages.py        # copy for all service and industry pages lives here
+scripts/build.mjs     # copies site/ to dist/ for Vercel
+vercel.json           # build settings, clean URLs, redirects
 ```
 
-## Build for production
+## Editing copy
+
+- Homepage: edit `site/index.html`.
+- Service and industry pages: edit the data in `build-pages.py`, then run `python3 build-pages.py` from the repo root.
+
+## Preview locally
 
 ```bash
-npm run build    # outputs static files into dist/
-npm run preview  # serves the production build locally to verify
+python3 -m http.server 4321 --directory site
 ```
 
 ## Deploy
 
-The `dist/` folder is a fully static site — deploy it anywhere:
-
-- **Vercel (recommended):** either push this folder to a Git repo and click **Add New → Project → Import** on Vercel, _or_ run `npx vercel` from inside this folder and follow the prompts. Vercel auto-detects Vite — Framework Preset **Vite**, Build Command `npm run build`, Output Directory `dist`. No extra config needed. Add your domain under **Project → Settings → Domains** (point yantrific.com's DNS at Vercel).
-- **Netlify:** import the repo (build command `npm run build`, publish directory `dist`), or drag-and-drop the built `dist/` folder onto Netlify Drop.
-- **Your own host (yantrific.com / LiteSpeed):** upload the **contents** of `dist/` into the web root (e.g. `public_html`).
-
-## Project structure
-
-```
-index.html            # HTML entry, loads fonts + /src/main.jsx
-public/logo.png       # Yantrific logo (served at /logo.png)
-src/main.jsx          # React entry point
-src/App.jsx           # All page sections (Nav, Hero, Services, ...)
-src/styles.css        # Design system + layout
-vite.config.js        # Vite + @vitejs/plugin-react config
-```
-
-## Editing content
-
-All copy lives in the data arrays at the top of `src/App.jsx`
-(`SERVICES`, `STATS`, `APPROACH`, `INDUSTRIES`, `FAQS`). Edit text there —
-no layout changes needed.
-
-## Notes
-
-- Brand colors: blue `#0167ff`, deep blue `#0125c2`, orange `#fa8b1e`.
-- Fonts: EB Garamond (display) + Sora (UI), loaded from Google Fonts.
-- Proof / case studies are intentionally omitted from this v1.
+Pushing to `main` deploys on Vercel. `vercel.json` sets the build (`npm run build`, output `dist`) and
+`cleanUrls`, so `/services/agentic-systems` works without `.html`.
