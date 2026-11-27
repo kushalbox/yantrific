@@ -11,7 +11,9 @@ site/                 # everything that gets deployed
   site.js             # shared behaviour and animations
   services/*.html     # generated, do not edit by hand
   industries/*.html   # generated, do not edit by hand
-  404.html
+  404.html            # generated
+  og.png              # link-preview image
+  sitemap.xml         # generated, with robots.txt
 build-pages.py        # copy for all service and industry pages lives here
 scripts/build.mjs     # copies site/ to dist/ for Vercel
 vercel.json           # build settings, clean URLs, redirects
@@ -25,7 +27,7 @@ vercel.json           # build settings, clean URLs, redirects
 ## Preview locally
 
 ```bash
-python3 -m http.server 4321 --directory site
+python3 scripts/serve.py 4321    # clean URLs, like Vercel
 ```
 
 ## Deploy
