@@ -103,7 +103,7 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -.035em; line-heig
 
 /* ---------- Hero ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 64px); align-items: center; padding-top: clamp(56px, 9vw, 110px); }
-.hero h1 { font-size: clamp(44px, 7vw, 92px); letter-spacing: -.055em; line-height: .98; margin: 26px 0 26px; }
+.hero h1 { font-size: clamp(min(44px, 10.8vw), 7vw, 92px); letter-spacing: -.055em; line-height: .98; margin: 26px 0 26px; }
 .rot { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 .rot > span { grid-area: 1 / 1; color: var(--text-3); transform: translateY(105%); filter: blur(8px); opacity: 0; transition: transform .8s var(--ease), filter .8s var(--ease), opacity .8s var(--ease); white-space: nowrap; }
 .rot > span.on { transform: none; filter: none; opacity: 1; }
@@ -368,3 +368,14 @@ h1, h2, h3, h4 { margin: 0; font-weight: 600; letter-spacing: -.035em; line-heig
 .outl p { margin: 0; font-size: 17px; line-height: 1.45; letter-spacing: -.015em; font-weight: 500; }
 @media (max-width: 860px) { .chal, .cases { grid-template-columns: 1fr; } .outl { grid-template-columns: 1fr; } .outl > div { min-height: 0; } }
 .cases > .case:only-child { grid-column: 1 / -1; }
+
+/* Spotlight panel linking to a focused offer */
+.spot { display: grid; grid-template-columns: 1fr auto; gap: 24px 40px; align-items: center; background: var(--dark); color: #fff; border-radius: var(--r); padding: clamp(28px, 4vw, 48px); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.spot:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -24px rgba(13,13,15,.45); }
+.spot-k { font: 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: rgba(255,255,255,.55); margin: 0 0 14px; }
+.spot h2 { font-size: clamp(24px, 3vw, 38px); font-weight: 500; letter-spacing: -.035em; line-height: 1.12; margin: 0; max-width: 24em; text-wrap: balance; }
+.spot h2 span { color: rgba(255,255,255,.55); }
+.spot .btn .ar { display: grid; place-items: center; width: 24px; height: 24px; margin-right: -10px; border-radius: 50%; background: var(--dark); color: #fff; }
+.spot .btn .ar svg { width: 12px; height: 12px; }
+@media (max-width: 760px) { .spot { grid-template-columns: 1fr; } .spot .btn { justify-self: start; } }
+.fine { font-size: 14px; color: var(--text-3); margin: 20px 0 0; max-width: 64ch; }
