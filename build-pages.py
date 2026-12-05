@@ -442,13 +442,23 @@ def splice(h, name, block):
     return h[:a] + block + h[b:]
 
 
+# Cache-busting version for the stylesheet and script, from their contents
+import hashlib
+VER = hashlib.sha1((ROOT / "styles.css").read_bytes() + (ROOT / "site.js").read_bytes()).hexdigest()[:8]
+
+
+def bust(html):
+    import re
+    return re.sub(r'/(styles\.css|site\.js)(\?v=[0-9a-f]+)?"', lambda m: f'/{m.group(1)}?v={VER}"', html)
+
+
 (ROOT / "services").mkdir(exist_ok=True)
 (ROOT / "industries").mkdir(exist_ok=True)
 for s in SERVICES:
-    (ROOT / "services" / f"{s['slug']}.html").write_text(with_spot(service_page(s), s["slug"]))
+    (ROOT / "services" / f"{s['slug']}.html").write_text(bust(with_spot(service_page(s), s["slug"])))
 for k, i in enumerate(INDUSTRIES):
-    (ROOT / "industries" / f"{i['slug']}.html").write_text(with_spot(industry_page(i, k), i["slug"]))
-(ROOT / f"{GOV_PATH[1:]}.html").write_text(gov_page())
+    (ROOT / "industries" / f"{i['slug']}.html").write_text(bust(with_spot(industry_page(i, k), i["slug"])))
+(ROOT / f"{GOV_PATH[1:]}.html").write_text(bust(gov_page()))
 nf = shell("Page not found", "This page doesn't exist.", f'''  <section class="phero" style="min-height:50vh">
     <div>
       <span class="label crumbs">Error 404</span>
@@ -458,13 +468,13 @@ nf = shell("Page not found", "This page doesn't exist.", f'''  <section class="p
     </div>
   </section>
 ''', "Website%20enquiry", "/404")
-(ROOT / "404.html").write_text(nf.replace('<link rel="canonical" href="https://yantrific.com/404">\n', '<meta name="robots" content="noindex">\n'))
+(ROOT / "404.html").write_text(bust(nf).replace('<link rel="canonical" href="https://yantrific.com/404">\n', '<meta name="robots" content="noindex">\n'))
 home = ROOT / "index.html"
 h = home.read_text()
 h = splice(h, "HEADER", header())
 h = splice(h, "FOOTER", footer())
 h = splice(h, "SPOT", spot())
-home.write_text(h)
+home.write_text(bust(h))
 urls = ["/", GOV_PATH] + [f"/services/{x['slug']}" for x in SERVICES] + [f"/industries/{x['slug']}" for x in INDUSTRIES]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{SITE}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
