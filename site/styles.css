@@ -87,14 +87,20 @@ a:hover > .die circle { transform: scale(1.25); }
 @keyframes settle { from { scale: 1.06; } to { scale: 1; } }
 
 /* Large statement */
-.statement { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 32px var(--pad); padding: var(--gap) var(--pad); border-bottom: 1px solid var(--rule); }
+.statement { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 24px clamp(24px, 4vw, 64px); padding: var(--gap) var(--pad); border-bottom: 1px solid var(--rule); }
 .statement p { font-size: clamp(26px, 3.2vw, 46px); line-height: 1.16; letter-spacing: -.02em; max-width: 22em; }
 .statement p span { color: var(--ink-3); }
 
 /* Sections */
 .sec { padding: var(--gap) var(--pad) 0; }
-.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 20px var(--pad); align-items: start; margin-bottom: clamp(40px, 5vw, 72px); }
-.sec-head .label { padding-top: .9em; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr); gap: 20px clamp(24px, 4vw, 64px); align-items: start; margin-bottom: clamp(40px, 5vw, 72px); }
+/* Section titles: the bindu square, then the name */
+.sec-head > .label, .statement > .label { display: flex; align-items: center; gap: 12px; align-self: start; font-size: clamp(16px, 1.35vw, 19px); font-weight: 500; letter-spacing: -.005em; text-transform: none; color: var(--ink); }
+.sec-head > .label::before, .statement > .label::before { content: ""; width: 9px; height: 9px; flex: none; background: var(--ink); }
+.sec-head, .statement { border-top: 1px solid var(--ink); padding-top: clamp(20px, 2.4vw, 32px); }
+.statement { border-bottom: 0; padding-bottom: 0; margin: var(--gap) var(--pad) 0; padding-inline: 0; }
+.sec-head > .label { padding-top: clamp(6px, 1vw, 14px); }
+.statement > .label { padding-top: clamp(4px, .7vw, 10px); }
 .h2 { font-size: clamp(32px, 4.4vw, 64px); line-height: 1.04; letter-spacing: -.035em; max-width: 16em; }
 .sec-head .lede { margin-top: 20px; max-width: 34em; font-size: 17px; color: var(--ink-2); }
 
@@ -214,14 +220,13 @@ a:hover > .die circle { transform: scale(1.25); }
   .hero-foot, .phero, .statement, .sec-head, .band-in, .spot { grid-template-columns: 1fr; }
   .hero > .label span + span { display: none; }
   .faces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sec-head .label { padding-top: 0; }
+  .sec-head > .label, .statement > .label { padding-top: 0; }
   .row, .index.compact .row { grid-template-columns: 40px minmax(0, 1fr) 20px; gap: 8px 16px; padding: 24px 0; }
   .row p, .row ul { grid-column: 2 / 3; }
   .row .ar { grid-row: 1; grid-column: 3; }
   .row .die { width: 32px; height: 32px; }
   .band-in > .btn { justify-self: start; }
   .band { min-height: 70svh; }
-  .statement { padding-block: clamp(64px, 16vw, 96px); }
   .phero { padding-top: 40px; }
   .glance { margin-top: 8px; }
   .cols, .cols.c2, .cols.c4 { --c: 1; }
