@@ -149,7 +149,7 @@ INDUSTRIES = [
 SITE = "https://yantrific.com"
 BLURB = "AI strategy, engineering and governance for institutions that can't afford to get it wrong."
 GOV_PATH = "/ai-governance-for-banks"
-FONTS = '<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300..700&display=swap" rel="stylesheet">'
+FONTS = '<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">'
 LOGO = ('<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="5" fill="#0b0b0c"/>'
         '<circle cx="12" cy="12" r="3.2" fill="#fff"/></svg>')
 NAV = [("Services", "/#services"), ("Industries", "/#industries"), ("Approach", "/#approach"), ("AI Governance", GOV_PATH)]

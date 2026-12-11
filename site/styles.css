@@ -1,5 +1,5 @@
 /* Yantrific · institutional design system
-   White and ink, regular-weight Host Grotesk, square geometry, die-face index. */
+   White and ink, regular-weight Schibsted Grotesk, square geometry, die-face index. */
 
 :root {
   --ink: #0b0b0c;
@@ -18,7 +18,7 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 12px); }
 html, body { margin: 0; }
-body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Host Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Schibsted Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 h1, h2, h3, h4 { font-weight: 400; margin: 0; }
